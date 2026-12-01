@@ -50,3 +50,55 @@
   // Contact form validation; FormSubmit delivers the enquiry to Sami's email after first-time activation.
   $('#contactForm').addEventListener('submit',e=>{if(!e.currentTarget.reportValidity())e.preventDefault();});
 })();
+
+const contactForm = document.getElementById("contactForm");
+
+if (contactForm) {
+    contactForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const submitButton = contactForm.querySelector(
+            'button[type="submit"]'
+        );
+        const formNote = contactForm.querySelector(".form-note");
+
+        const formData = {
+            name: document.getElementById("visitorName").value,
+            email: document.getElementById("visitorEmail").value,
+            service: document.getElementById("projectType").value,
+            message: document.getElementById("visitorMessage").value
+        };
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending...";
+
+        try {
+            const response = await fetch(
+                "http://localhost:5000/api/contact",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(formData)
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Something went wrong");
+            }
+
+            formNote.textContent = "Message sent successfully!";
+            contactForm.reset();
+
+        } catch (error) {
+            formNote.textContent = "Error: " + error.message;
+        } finally {
+            submitButton.disabled = false;
+            submitButton.innerHTML =
+                'Send Enquiry <i class="fa-solid fa-paper-plane"></i>';
+        }
+    });
+}

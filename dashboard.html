@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Sami Portfolio</title>
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <header class="dashboard-header">
+            <div class="logo">S<span>.</span></div>
+
+            <div class="header-right">
+                <span class="admin-label">ADMIN PANEL</span>
+                <button id="logoutBtn" class="logout-btn">
+                    Logout
+                </button>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+
+            <div class="welcome-section">
+                <p class="tag">OVERVIEW</p>
+                <h1>Dashboard<span>.</span></h1>
+                <p class="subtitle">
+                    Manage your portfolio contact messages.
+                </p>
+            </div>
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Messages</p>
+                    <h2 id="totalMessages">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Unread Messages</p>
+                    <h2 id="unreadMessages">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Dashboard Status</p>
+                    <h2 class="online-status">Online</h2>
+                </div>
+
+            </section>
+
+            <section class="messages-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="tag">INBOX</p>
+                        <h2>Contact Messages</h2>
+                    </div>
+
+                    <button id="refreshBtn" class="refresh-btn">
+                        Refresh
+                    </button>
+                </div>
+
+                <p id="messageStatus" class="message-status">
+                    Loading messages...
+                </p>
+
+                <input
+                    type="text"
+                    id="searchMessages"
+                    placeholder="Search by name, email or service..."
+                    class="search-input"
+                >
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Service</th>
+                                <th>Message</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="messagesTable">
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
